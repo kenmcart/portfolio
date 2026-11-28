@@ -7,11 +7,16 @@
   font-family: 'Custom';
 }
 
+html {
+  background-color: #362225;
+  overscroll-behavior: none;
+}
+
 body {
   background: linear-gradient(35deg, #362225, #59424a, #b9989d);
   background-size: 200% 200%;
   animation: background-move 10s ease infinite;
-  overscroll-behavior: none
+  overscroll-behavior: none;
 }
 
 .app {
@@ -36,9 +41,15 @@ a {
   border-radius: 50%;
   width: 25vw;
   height: 25vw;
-  background-image: url('/src/images/me.jpeg');
   background-size: 100%;
-  transition: background-image 1s ease-in-out;
+}
+
+.photo-turn-out {
+  animation: photo-turn-out 0.75s ease-in forwards;
+}
+
+.photo-turn-in {
+  animation: photo-turn-in 0.75s ease-out forwards;
 }
 
 .gallery {
@@ -62,7 +73,7 @@ a {
 
 .gallery img {
   max-width: 20vw;
-  border-radius: 10%;
+  border-radius: 7%;
   box-shadow: 4px 4px 4px #3a3838;
   transition: max-width 0.35s ease-in-out;
 }
@@ -74,7 +85,7 @@ a {
 video {
   max-width: 75vw;
   margin-top: 15vh;
-  border-radius: 5%;
+  border-radius: 3%;
   box-shadow: 4px 4px 4px #3a3838;
   transition: max-width 0.35s ease-in-out;
 }
@@ -199,14 +210,14 @@ video:hover {
   padding: 35px;
   margin: 35px;
   max-width: 80vw;
-  border-radius: 5%;
+  border-radius: 8px;
   color: black;
   text-shadow: none;
   box-shadow: 4px 4px 4px #3a3838;
 }
 
 .card img, .card video{
-  border-radius: 5%;
+  border-radius: 4px;
   box-shadow: 4px 4px 4px #3a3838;
   margin-right: 25px;
   margin-left: 25px;
@@ -221,13 +232,14 @@ h1 {
 
 footer {
   background-color: #362225;
-  width: 100vw;
-  height: 100px;
+  width: 100%;
+  min-height: 100px;
+  box-sizing: border-box;
+  padding: 25px 16px;
 }
 
 footer p {
-  height: 60px;
-  padding-top: 25px;
+  margin: 0;
   line-height: 30px;
 }
 
@@ -244,13 +256,14 @@ footer a {
   }
 }
 
-@keyframes photo-spin{
-  0%, 100% {
-    transform: rotateY(0deg);
-  }
-  50% {
-    transform: rotateY(90deg);
-  }
+@keyframes photo-turn-out {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(90deg); }
+}
+
+@keyframes photo-turn-in {
+  from { transform: rotateY(90deg); }
+  to { transform: rotateY(0deg); }
 }
 
 @keyframes background-move{
